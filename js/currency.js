@@ -6,7 +6,7 @@
         GBP: { symbol: '£', rate: 1 / 1900 }
     };
 
-    let currentCurrency = 'NGN';
+    let currentCurrency = localStorage.getItem('indigoCurrency') || 'NGN';
 
     function formatPrice(ngnAmount, currencyCode) {
         const config = RATES[currencyCode] || RATES.NGN;
@@ -19,6 +19,7 @@
 
     function updateAllPrices(currencyCode) {
         currentCurrency = currencyCode;
+        localStorage.setItem('indigoCurrency', currentCurrency);
         document.querySelectorAll('[data-price-ngn]').forEach(el => {
             const ngn = Number(el.getAttribute('data-price-ngn'));
             if (!isNaN(ngn)) {
@@ -36,9 +37,13 @@
     document.addEventListener('DOMContentLoaded', () => {
         const selector = document.getElementById('currencySelector');
         if (selector) {
+            selector.value = currentCurrency;
+            updateAllPrices(currentCurrency);
             selector.addEventListener('change', (e) => {
                 updateAllPrices(e.target.value);
             });
+        } else {
+            updateAllPrices(currentCurrency);
         }
     });
 })();
