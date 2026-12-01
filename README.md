@@ -20,9 +20,10 @@ By blending ancient Adire, Batik, and tailoring traditions with modern digital l
    - Bespoke Commissioning support enabling collectors to commission artists for custom native wears (Men's Agbada, Women's Bubu, Kids) or re-creations of sold pieces.
    - Dedicated Small Business Guide (`pages/small-business-guide.html`) providing step-by-step instructions for Google Business Profile (GBP) registration and local map visibility.
 
-4. **Multi-Gender, Kids Fashion & Multi-Currency Pricing:**
+4. **Multi-Gender, Kids Fashion, Multi-Currency Pricing & Gap Closure (Milestone 5):**
    - Gallery filters supporting Adire Eleko, Monochrome Batik, Multi-Color Adire-Batik, Men, Women, Kids, Agbada, Bubu, and Bespoke Couture.
-   - Dynamic currency converter (`js/currency.js`) supporting NGN (₦), USD ($), EUR (€), and GBP (£).
+   - Dynamic currency converter (`js/currency.js`) supporting NGN (₦), USD ($), EUR (€), and GBP (£) with automatic persistence via `localStorage`.
+   - Backend API seed alignment (`indigo-api`) with out-of-the-box bespoke fashion items and 100% passing test suite.
 
 ## 🏺 Premium User Experience
 - **The Gold Preloader:** A custom loading spinner providing brand feedback while assets load.
