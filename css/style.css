@@ -256,7 +256,8 @@ html, body {
     padding: 20px 20px 28px; 
 }
 .art-info h3 { color: var(--white); margin-bottom: 5px; }
-.art-info p { color: #888; font-size: 0.9rem; margin-bottom: 10px; }
+.art-info p { color: #eaeaea; font-size: 0.9rem; margin-bottom: 10px; }
+.art-info p a { color: var(--gold) !important; font-weight: 600; text-decoration: underline; }
 .price { color: var(--gold); font-weight: bold; font-size: 1.1rem; }
 
 /* --- 8. GLOBAL FOOTER --- */

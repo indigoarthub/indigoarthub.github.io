@@ -16,8 +16,13 @@ By blending ancient Adire, Batik, and tailoring traditions with modern digital l
    - Evidence-backed control surface (`control-desk/`) tracking milestones, approvals, and verification records in adherence to STS Controlled AI Engineering principles.
 
 3. **Small Business & Fashion Artisans Extension:**
-   - Expanded platform support for fashion designers and traditional tailors sewing native African wears (Agbada, Ankara, Adire Couture).
+   - Expanded platform support for authentic Yoruba textile taxonomy: **Adire Eleko** (cassava starch-resist indigo), **Monochrome Batik** (single-color wax-resist), and **Multi-Color Adire-Batik** fusion.
+   - Bespoke Commissioning support enabling collectors to commission artists for custom native wears (Men's Agbada, Women's Bubu, Kids) or re-creations of sold pieces.
    - Dedicated Small Business Guide (`pages/small-business-guide.html`) providing step-by-step instructions for Google Business Profile (GBP) registration and local map visibility.
+
+4. **Multi-Gender, Kids Fashion & Multi-Currency Pricing:**
+   - Gallery filters supporting Adire Eleko, Monochrome Batik, Multi-Color Adire-Batik, Men, Women, Kids, Agbada, Bubu, and Bespoke Couture.
+   - Dynamic currency converter (`js/currency.js`) supporting NGN (₦), USD ($), EUR (€), and GBP (£).
 
 ## 🏺 Premium User Experience
 - **The Gold Preloader:** A custom loading spinner providing brand feedback while assets load.

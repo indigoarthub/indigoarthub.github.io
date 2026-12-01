@@ -89,20 +89,37 @@
             <h1>The <span class="highlight">Collection</span></h1>
             <p>Authentic West African masterpieces,
                 curated from the heart of Osun</p>
-            <div class="filter-bar">
+            <div class="filter-bar" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center;">
                 <button class="filter-btn active">All</button>
-                <button class="filter-btn">Batik</button>
+                <button class="filter-btn">Adire Eleko</button>
+                <button class="filter-btn">Monochrome Batik</button>
+                <button class="filter-btn">Multi-Color Adire-Batik</button>
                 <button class="filter-btn">Sculpture</button>
                 <button class="filter-btn">Paintings</button>
                 <button class="filter-btn">Stonework</button>
+                <button class="filter-btn">Men</button>
+                <button class="filter-btn">Women</button>
+                <button class="filter-btn">Kids</button>
+                <button class="filter-btn">Agbada</button>
+                <button class="filter-btn">Bubu</button>
+                <button class="filter-btn">Bespoke Couture</button>
+                <div style="margin-left: 15px;">
+                    <label for="currencySelector" style="color: var(--gold); font-size: 0.85rem; margin-right: 5px;">Currency:</label>
+                    <select id="currencySelector" style="background: #050a1f; color: var(--gold); border: 1px solid var(--gold); padding: 5px 10px; border-radius: 4px; font-size: 0.9rem;">
+                        <option value="NGN">NGN (₦)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="GBP">GBP (£)</option>
+                    </select>
+                </div>
             </div>
         </header>
 
         <div class="gallery-grid">
-            <div class="art-card" data-category="batik">
+            <div class="art-card" data-category="adire eleko men agbada bespoke couture">
                 <div class="art-img">
-                    <img src="../assets/images/batik/sample1.webp" alt="Indigo Batik Fabric">
-                    <span class="tag">Batik</span>
+                    <img src="../assets/images/batik/sample1.webp" alt="Adire Eleko Fabric">
+                    <span class="tag">Adire Eleko</span>
                     <span style="position: absolute;
                     bottom: 10px; right: 10px;
                     background: var(--indigo-royal);
@@ -116,7 +133,7 @@
                     <p>By <a href="tayo-profile.html" style="color: var(--gold); text-decoration: none; font-weight: 600;">Tayo Oladele</a></p>
                     <p style="font-size: 0.85rem; color: #ccc;
                     margin-bottom: 5px;">5 Yards Premium Gini</p>
-                    <span class="price">₦45,000</span>
+                    <span class="price" data-price-ngn="45000">₦45,000</span>
                 </div>
            </div>
 
@@ -134,7 +151,7 @@
                <div class="art-info">
                    <h3>Ancestral Silence</h3>
                    <p>By Lead Artisan</p>
-                   <span class="price">₦120,000</span>
+                    <span class="price" data-price-ngn="120000">₦120,000</span>
                </div>
         </div>
 
@@ -148,7 +165,7 @@
         <div class="art-info">
             <h3>Sunset over Lagos</h3>
             <p>By Lead Artisan</p>
-            <span class="price">₦85,000</span>
+            <span class="price" data-price-ngn="85000">₦85,000</span>
         </div>
     </div>
 
@@ -160,7 +177,7 @@
     <div class="art-info">
     <h3>Granite Foundation</h3>
     <p>By Lead Artisan</p>
-    <span class="price">₦200,000</span>
+    <span class="price" data-price-ngn="200000">₦200,000</span>
     </div>
     </div>
     </div>
@@ -260,6 +277,7 @@
     });
     });
     </script>
+    <script src="../js/currency.js"></script>
     <script>
     // Local API integration. Set window.INDIGO_API_BASE_URL before this script
     // when the API is served from a different local address or port.
@@ -308,7 +326,7 @@
                     <h3>${escapeHtml(piece.title)}</h3>
                     <p>By ${escapeHtml(piece.artist)}</p>
                     ${piece.description ? `<p style="font-size: 0.85rem; color: #ccc; margin-bottom: 5px;">${escapeHtml(piece.description)}</p>` : ''}
-                    <span class="price">₦${Number(piece.price_ngn).toLocaleString()}</span>
+                    <span class="price" data-price-ngn="${piece.price_ngn}">${window.IndigoCurrency ? window.IndigoCurrency.format(piece.price_ngn, window.IndigoCurrency.getCurrent()) : '₦' + Number(piece.price_ngn).toLocaleString()}</span>
                 </div>
             </div>
         `).join('');
@@ -317,7 +335,8 @@
 
     function applyGalleryFilter(filter) {
         galleryGrid.querySelectorAll('.art-card').forEach(card => {
-            card.style.display = filter === 'all' || card.dataset.category.toLowerCase() === filter
+            const categories = (card.dataset.category || '').toLowerCase();
+            card.style.display = filter === 'all' || categories.includes(filter)
                 ? 'block'
                 : 'none';
         });
