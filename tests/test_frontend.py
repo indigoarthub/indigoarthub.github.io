@@ -8,11 +8,20 @@ ROOT = Path(__file__).parent.parent
 def test_core_files_exist():
     assert (ROOT / "index.html").exists()
     assert (ROOT / "artisans.json").exists()
+    assert (ROOT / "manifest.json").exists()
+    assert (ROOT / "sw.js").exists()
     assert (ROOT / "js" / "gallery-loader.js").exists()
     assert (ROOT / "js" / "currency.js").exists()
     assert (ROOT / "js" / "admin-dashboard.js").exists()
     assert (ROOT / "pages" / "dashboard.html").exists()
     assert (ROOT / "pages" / "login.html").exists()
+
+def test_manifest_json_valid():
+    manifest_path = ROOT / "manifest.json"
+    with open(manifest_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    assert "name" in data
+    assert "start_url" in data
 
 def test_artisans_json_valid():
     artisans_path = ROOT / "artisans.json"

@@ -34,6 +34,10 @@ By blending ancient Adire, Batik, and tailoring traditions with modern digital l
    - Automated test suite (`tests/test_frontend.py`) verifying core HTML file existence, JSON taxonomy validity (`artisans.json`), page structure, and JavaScript syntax checking (`node --check`).
    - 100% passing test execution (`pytest`).
 
+7. **Local Production Hardening & Offline-First Resilience (Milestone 8):**
+   - Progressive Web App (PWA) support with Web App Manifest (`manifest.json`) and Service Worker (`sw.js`) for offline asset caching and mobile installability.
+   - Offline fallback handling and automated verification (5/5 tests passing).
+
 ## 🏺 Premium User Experience
 - **The Gold Preloader:** A custom loading spinner providing brand feedback while assets load.
 - **Smooth-Scroll Navigation:** Global scroll-behavior for gliding transitions between gallery sections.
