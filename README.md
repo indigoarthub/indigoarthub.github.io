@@ -38,6 +38,10 @@ By blending ancient Adire, Batik, and tailoring traditions with modern digital l
    - Progressive Web App (PWA) support with Web App Manifest (`manifest.json`) and Service Worker (`sw.js`) for offline asset caching and mobile installability.
    - Offline fallback handling and automated verification (5/5 tests passing).
 
+8. **Backend-Integrated Artisan Registration & Authentication (Milestone 9):**
+   - Database-backed artisan registration (`POST /auth/register`) and login (`POST /auth/login`) with secure PBKDF2 password hashing in `indigo-api`.
+   - Frontend registration form (`pages/register.html`) integrated with live backend authentication endpoints and session management.
+
 ## 🏺 Premium User Experience
 - **The Gold Preloader:** A custom loading spinner providing brand feedback while assets load.
 - **Smooth-Scroll Navigation:** Global scroll-behavior for gliding transitions between gallery sections.

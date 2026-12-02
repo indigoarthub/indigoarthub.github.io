@@ -3,7 +3,7 @@ id: A-2026-008
 milestone: M-2026-008
 approver: Project Owner
 status: Granted
-date: 2026-12-01
+date: 2026-12-02
 ---
 
 # Approval Record: M-2026-008

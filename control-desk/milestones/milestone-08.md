@@ -4,7 +4,7 @@ title: Local Production Hardening & Offline-First Resilience (PWA)
 state: Approved
 owner: Loom & Logic
 risk_level: Low
-created: 2026-12-01
+created: 2026-12-02
 ---
 
 # Milestone 8: Local Production Hardening & Offline-First Resilience (PWA)

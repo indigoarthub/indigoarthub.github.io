@@ -100,15 +100,15 @@ Showcase your craftsmanship to the world.
 <form id="registerForm">
 <div class="input-group">
 <label style="color: var(--gold);">Full Name</label>
-<input type="text" placeholder="e.g. Adebayo Benson" required>
+<input type="text" id="fullName" placeholder="e.g. Adebayo Benson" required>
 </div>
 <div class="input-group">
 <label style="color: var(--gold);">Email Address</label>
-<input type="email" placeholder="email@example.com" required>
+<input type="email" id="email" placeholder="email@example.com" required>
 </div>
 <div class="input-group">
 <label style="color: var(--gold);">Primary Craft</label>
-<select class="form-select" required style="background: rgba(255,255,255,0.05); color: #fff; padding: 12px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;">
+<select id="craft" class="form-select" required style="background: rgba(255,255,255,0.05); color: #fff; padding: 12px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;">
 <option value="" disabled selected>Select your craft</option>
 <option value="batik">Indigo Batik / Adire</option>
 <option value="sculpture">Sculpture (Wood/Clay)</option>
@@ -119,7 +119,7 @@ Showcase your craftsmanship to the world.
 
 <div class="input-group">
 <label style="color: var(--gold);">Availability Status</label>
-<select class="form-select" required style="background: rgba(255,255,255,0.05); color: #fff; padding: 12px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;">
+<select id="availability" class="form-select" required style="background: rgba(255,255,255,0.05); color: #fff; padding: 12px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;">
 <option value="" disabled selected>Select how you sell</option>
 <option value="stock">I have ready stock</option>
 <option value="bespoke">I work on commission (Bespoke)</option>
@@ -211,9 +211,40 @@ password.setAttribute('type', type);
 this.textContent = type === 'password' ? '👁️' : '🙈';
 });
 
-document.getElementById('registerForm').addEventListener('submit', function(e) {
-e.preventDefault();
-window.location.href = "welcome.html";
+const API_BASE_URL = window.INDIGO_API_BASE_URL || 'http://127.0.0.1:8000';
+
+document.getElementById('registerForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const fullName = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const craft = document.getElementById('craft').value;
+    const availability = document.getElementById('availability').value;
+    const password = document.getElementById('password').value;
+
+    try {
+        const res = await fetch(`${API_BASE_URL}/auth/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                full_name: fullName,
+                email: email,
+                craft: craft,
+                availability: availability,
+                password: password
+            })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+            throw new Error(data.detail || 'Registration failed');
+        }
+
+        sessionStorage.setItem('indigoAdminToken', data.token);
+        alert('✨ Registration successful! Welcome to Indigo Art Hub.');
+        window.location.href = "dashboard.html";
+    } catch (err) {
+        alert('Registration error: ' + err.message);
+    }
 });
 </script>
 </body>
