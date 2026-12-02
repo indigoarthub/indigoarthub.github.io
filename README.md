@@ -25,6 +25,11 @@ By blending ancient Adire, Batik, and tailoring traditions with modern digital l
    - Dynamic currency converter (`js/currency.js`) supporting NGN (₦), USD ($), EUR (€), and GBP (£) with automatic persistence via `localStorage`.
    - Backend API seed alignment (`indigo-api`) with out-of-the-box bespoke fashion items and 100% passing test suite.
 
+5. **Production Environment Mapping & Unified Admin UI (Milestone 6):**
+   - Environment base URL detection supporting local and production deployment targets.
+   - Unified admin dashboard (`pages/dashboard.html`) integrated with live `indigo-api` endpoints for draft creation, image uploads, and instant publish/unpublish status toggles.
+   - STS Control Desk evidence-backed tracking (`milestone-06.md`, `approval-06.md`, `verification-06.md`).
+
 ## 🏺 Premium User Experience
 - **The Gold Preloader:** A custom loading spinner providing brand feedback while assets load.
 - **Smooth-Scroll Navigation:** Global scroll-behavior for gliding transitions between gallery sections.
