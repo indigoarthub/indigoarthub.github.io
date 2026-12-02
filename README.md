@@ -30,6 +30,10 @@ By blending ancient Adire, Batik, and tailoring traditions with modern digital l
    - Unified admin dashboard (`pages/dashboard.html`) integrated with live `indigo-api` endpoints for draft creation, image uploads, and instant publish/unpublish status toggles.
    - STS Control Desk evidence-backed tracking (`milestone-06.md`, `approval-06.md`, `verification-06.md`).
 
+6. **Automated Frontend Testing (Milestone 7):**
+   - Automated test suite (`tests/test_frontend.py`) verifying core HTML file existence, JSON taxonomy validity (`artisans.json`), page structure, and JavaScript syntax checking (`node --check`).
+   - 100% passing test execution (`pytest`).
+
 ## 🏺 Premium User Experience
 - **The Gold Preloader:** A custom loading spinner providing brand feedback while assets load.
 - **Smooth-Scroll Navigation:** Global scroll-behavior for gliding transitions between gallery sections.
